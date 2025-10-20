@@ -1,7 +1,10 @@
-import express = require("express");
+const express = require("express");
 require("dotenv").config();
+const routes = require("./routes/index");
 const runMigrations = require("./migrations/runMigrations");
 const app = express();
+app.use(express.json());
+app.use("/api",routes);
 
 async function startMigrations(){
     if(process.env.NODE_ENV === "test"){
